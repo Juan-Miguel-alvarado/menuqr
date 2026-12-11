@@ -16,3 +16,5 @@ Decisiones tomadas sin preguntar, con su motivo.
 12. **El pedido se guarda en el celular (localStorage)** por restaurante, para no perderlo si se recarga la página.
 13. **Si el QR no trae mesa, se pregunta al enviar** ("¿En qué mesa estás?").
 14. **La skill `frontend-design` no está instalada en este equipo.** Se aplicaron sus principios a mano: dirección visual "papel cálido + tinta", jerarquía fuerte, alto contraste, mucho espacio.
+15. **Los QR usan el dominio desde donde se abre el panel** (`window.location.origin`). Así funcionan igual en local, en previews y en producción sin configurar nada.
+16. **PDF con QR vectorial, 4 tarjetas por hoja A4 con líneas de corte.** Dibujar el QR como cuadros (no como imagen) bajó el PDF de 19 MB a 29 KB y se imprime nítido. También hay un QR "General (sin mesa)" para el mostrador.
