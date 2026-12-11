@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MenuQR
 
-## Getting Started
+Menú digital con código QR para restaurantes pequeños en Colombia.
 
-First, run the development server:
+- **El cliente** escanea el QR de su mesa, ve el menú por categorías, busca un plato, ve foto, descripción, precio en pesos y si está agotado, arma su pedido y lo envía con el número de mesa. También puede pedir por WhatsApp.
+- **El restaurante** entra a su panel, crea categorías y platos (con foto, precio, disponible/agotado y orden por arrastre), configura logo, color, horario y WhatsApp, descarga los QR de cada mesa (PNG o PDF para imprimir) y ve los pedidos llegar en tiempo real: nuevo → en preparación → entregado.
+
+**En vivo:** https://menuqr-colombia.vercel.app
+
+## Pruébalo
+
+| Qué | Dónde |
+| --- | --- |
+| Menú de ejemplo (mesa 5) | `https://menuqr-colombia.vercel.app/r/sabor-costeno?mesa=5` |
+| Panel del restaurante | `https://menuqr-colombia.vercel.app/entrar` |
+| Usuario demo | `demo@menuqr.app` |
+| Contraseña demo | `SaborCosteno2026` |
+
+Abre el menú en el celular, envía un pedido y míralo llegar en el panel desde el PC.
+
+## Capturas (celular, 360 px)
+
+| Menú | Pedido | Panel: pedidos | Panel: menú |
+| --- | --- | --- | --- |
+| ![Menú](docs/menu.png) | ![Pedido](docs/pedido.png) | ![Pedidos](docs/panel-pedidos.png) | ![Editor](docs/panel-menu.png) |
+
+Hoja de QR para imprimir (4 por hoja):
+
+![QR](docs/qr-pdf.png)
+
+## Stack
+
+- Next.js 16 (App Router) + TypeScript + Tailwind CSS 4
+- Supabase: Auth, Postgres con RLS en todas las tablas, Storage (fotos) y Realtime (pedidos)
+- `qrcode` + `jspdf` en el navegador para los QR y el PDF
+- `@dnd-kit` para ordenar arrastrando (también con teclado)
+- Deploy en Vercel (ver [DECISIONES.md](DECISIONES.md))
+
+## Correrlo en tu PC
+
+Necesitas Node 20 o más y un proyecto de Supabase.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/Juan-Miguel-alvarado/menuqr.git
+cd menuqr
+npm install
+cp .env.example .env.local   # y llena los valores
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Base de datos
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Ejecuta en orden los archivos de `supabase/migrations/` (en el SQL Editor de Supabase o con `supabase db push`).
+2. Ejecuta `supabase/seed.sql` para crear el restaurante demo "Sabor Costeño" (4 categorías, 15 platos), sus usuarios y un segundo restaurante para los tests.
+3. En Supabase → Authentication → Sign In / Providers → Email, apaga **Confirm email** si quieres que los restaurantes nuevos entren sin confirmar el correo (recomendado para el flujo de 10 minutos).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Variables de entorno
 
-## Learn More
+| Variable | Para qué |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto Supabase |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Llave pública (`sb_publishable_…`). Es segura en el navegador porque todo está protegido con RLS |
+| `NEXT_PUBLIC_SITE_URL` | Opcional. URL pública del sitio |
 
-To learn more about Next.js, take a look at the following resources:
+No se usa la llave `service_role` en ninguna parte.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tests
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm test           # unitarios + flujos críticos contra Supabase
+npm run typecheck
+npm run lint
+npm run build
+```
 
-## Deploy on Vercel
+`tests/supabase.test.ts` corre contra el proyecto de `.env.local` (necesita la semilla) y prueba:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- crear, editar y borrar un plato como dueño; un visitante no puede crear platos;
+- enviar un pedido sin cuenta: el total sale de los precios de la BD, se rechazan platos agotados, mesas inexistentes y pedidos vacíos; nadie puede leer pedidos sin ser dueño;
+- RLS entre restaurantes: otro dueño no ve ni cambia pedidos ajenos, no edita platos ni datos de otro restaurante, no se apropia de restaurantes ni sube fotos a carpetas ajenas.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Seguridad
+
+- RLS en `restaurants`, `categories`, `dishes`, `orders` y `order_items`.
+- El menú es de lectura pública; solo el dueño escribe.
+- Los clientes crean pedidos solo con la función `place_order()`, que valida mesa, disponibilidad y toma los precios de la base de datos.
+- Fotos en el bucket `media`, una carpeta por restaurante; solo el dueño puede subir o borrar.
+
+## Accesibilidad
+
+Probado con axe-core en todas las pantallas a 360 px y 1280 px sin violaciones: texto base de 18 px, una sola tipografía (Atkinson Hyperlegible Next), botones de mínimo 48 px y siempre con texto, contraste AA (el color de marca se oscurece solo si hace falta), formularios con etiquetas y mensajes en español de Colombia.
+
+Fotos del demo: [Unsplash](https://unsplash.com) (licencia Unsplash).
