@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { accessibleBrand } from "@/lib/color";
+import { parseTable } from "@/lib/format";
+import type { Category, Dish, Restaurant } from "@/lib/types";
+import { Menu } from "@/components/menu/Menu";
+
+async function load(slug: string) {
+  const supabase = await createClient();
+  const { data: restaurant } = await supabase
+    .from("restaurants")
+    .select("id, owner_id, slug, name, logo_url, primary_color, schedule, whatsapp, tables_count")
+    .eq("slug", slug)
+    .maybeSingle<Restaurant>();
+  if (!restaurant) return null;
+  const [{ data: categories }, { data: dishes }] = await Promise.all([
+    supabase.from("categories").select("*").eq("restaurant_id", restaurant.id).order("position"),
+    supabase.from("dishes").select("*").eq("restaurant_id", restaurant.id).order("position"),
+  ]);
+  return { restaurant, categories: (categories ?? []) as Category[], dishes: (dishes ?? []) as Dish[] };
+}
+
+export async function generateMetadata({ params }: PageProps<"/r/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const data = await load(slug);
+  return { title: data ? `Menú de ${data.restaurant.name}` : "Menú no encontrado" };
+}
+
+export default async function MenuPage({ params, searchParams }: PageProps<"/r/[slug]">) {
+  const { slug } = await params;
+  const data = await load(slug);
+  if (!data) notFound();
+  const table = parseTable((await searchParams).mesa, data.restaurant.tables_count);
+  const brand = accessibleBrand(data.restaurant.primary_color);
+  return (
+    <div style={{ "--brand": brand } as React.CSSProperties}>
+      <Menu {...data} initialTable={table} />
+    </div>
+  );
+}

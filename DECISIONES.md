@@ -9,3 +9,10 @@ Decisiones tomadas sin preguntar, con su motivo.
 5. **Bucket `media` público, solo lectura pública.** Subir, cambiar y borrar fotos solo lo puede hacer el dueño, en la carpeta con el id de su restaurante.
 6. **Fotos del demo desde Unsplash** (licencia Unsplash). Varios platos quedan sin foto a propósito para mostrar ese caso.
 7. **Usuarios semilla creados por SQL** (`demo@menuqr.app` y `prueba@menuqr.app`) para que el demo y los tests de RLS funcionen sin correo de confirmación.
+8. **`cacheComponents` desactivado.** El Next.js 16 del scaffold lo trae activo; el menú, la sesión y los pedidos siempre se leen al momento, así que el modelo dinámico clásico es más simple y evita errores de Suspense.
+9. **Tipografía: Atkinson Hyperlegible Next.** Diseñada para baja visión; una sola familia en toda la app. Texto base de 18px (`html { font-size: 112.5% }`).
+10. **El color de marca se ajusta solo.** Si el color que elige el restaurante no da 4.5:1 con texto blanco, se oscurece hasta cumplir WCAG AA.
+11. **Botones con texto, nunca solo íconos.** "Agregar al pedido", "Quitar uno", "Agregar otro", "Cerrar".
+12. **El pedido se guarda en el celular (localStorage)** por restaurante, para no perderlo si se recarga la página.
+13. **Si el QR no trae mesa, se pregunta al enviar** ("¿En qué mesa estás?").
+14. **La skill `frontend-design` no está instalada en este equipo.** Se aplicaron sus principios a mano: dirección visual "papel cálido + tinta", jerarquía fuerte, alto contraste, mucho espacio.
