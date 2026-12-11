@@ -60,7 +60,7 @@ export function OrderSheet({ restaurant, cart, initialTable, onClose, onChange, 
       );
       return;
     }
-    onSent(table, (data as { total: number }).total);
+    onSent(table, (data as { total?: number } | null)?.total ?? total);
   }
 
   return (
