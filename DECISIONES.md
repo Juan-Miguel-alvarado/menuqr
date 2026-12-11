@@ -20,3 +20,7 @@ Decisiones tomadas sin preguntar, con su motivo.
 16. **PDF con QR vectorial, 4 tarjetas por hoja A4 con líneas de corte.** Dibujar el QR como cuadros (no como imagen) bajó el PDF de 19 MB a 29 KB y se imprime nítido. También hay un QR "General (sin mesa)" para el mostrador.
 17. **Pedidos: tablero de 3 columnas** (Nuevo → En preparación → Entregado) que en el celular se apila. Se muestran las últimas 24 horas. Un botón grande avanza cada pedido al siguiente estado.
 18. **Sonido de aviso opcional** (los navegadores bloquean el sonido hasta que la persona toca la página) y el número de pedidos nuevos en el título de la pestaña.
+19. **Deploy en Vercel, no en Cloudflare.** En este equipo no hay sesión de Cloudflare (`wrangler` sin login) y sí hay acceso a Vercel. Vercel corre Next.js 16 sin adaptadores (el Proxy, las imágenes optimizadas y el render dinámico funcionan tal cual); con Cloudflare habría que sumar OpenNext. Región de funciones `iad1`, la misma zona que Supabase (`us-east-1`).
+20. **Dominio `menuqr-colombia.vercel.app`.** `menuqr.vercel.app` ya era de otra persona. Se quitó la protección de Vercel (login) para que el menú sea público.
+21. **Producción se desplegó desde la rama `feat/menuqr`** para no tocar `main` sin revisión. Cuando se haga merge del PR, cada push a `main` desplegará solo.
+22. **Los tests de integración corren contra el proyecto Supabase real**, usando los usuarios semilla. Limpian los pedidos que crean.
