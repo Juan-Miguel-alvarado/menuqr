@@ -58,6 +58,7 @@ export function OrdersBoard({ restaurantId, slug, initialOrders }: Props) {
 
   useEffect(() => {
     const supabase = createClient();
+    let active = true;
     async function loadOne(id: string) {
       const { data } = await supabase
         .from("orders")
@@ -88,10 +89,12 @@ export function OrdersBoard({ restaurantId, slug, initialOrders }: Props) {
         },
       )
       .subscribe((status) => {
+        if (!active) return;
         if (status === "SUBSCRIBED") setLive("en-vivo");
         else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") setLive("sin-conexion");
       });
     return () => {
+      active = false;
       supabase.removeChannel(channel);
     };
   }, [restaurantId]);

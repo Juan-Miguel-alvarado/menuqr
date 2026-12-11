@@ -55,7 +55,7 @@ body {
 
 /* Botones grandes y claros en toda la app */
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-2 text-center text-base leading-snug font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
   @apply btn bg-brand text-white hover:brightness-95 active:brightness-90;

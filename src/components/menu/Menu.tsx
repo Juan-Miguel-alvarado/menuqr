@@ -105,7 +105,7 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
         ) : null}
       </header>
 
-      <div className="sticky top-0 z-10 border-b border-line bg-paper/95 backdrop-blur">
+      <div role="search" className="sticky top-0 z-10 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto max-w-2xl px-5 pt-4 pb-3">
           <label htmlFor="buscar" className="label">
             Buscar un plato
