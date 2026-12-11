@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCOP, normalize, parseCOP, parseTable, slugify } from "@/lib/format";
+import { formatCOP, normalize, parseCOP, parseTable, slugDraft, slugify } from "@/lib/format";
 import { accessibleBrand, contrast } from "@/lib/color";
 import { orderTotal, whatsappLink } from "@/lib/whatsapp";
 import { normalizeWhatsapp } from "@/components/panel/RestaurantForm";
@@ -22,6 +22,10 @@ describe("utilidades", () => {
   it("crea slugs sin tildes", () => {
     expect(slugify("Sabor Costeño")).toBe("sabor-costeno");
     expect(slugify("  Donde Mari & Cía!! ")).toBe("donde-mari-cia");
+  });
+  it("deja escribir guiones en la dirección", () => {
+    expect(slugDraft("Sabor ")).toBe("sabor-");
+    expect(slugDraft("Sabor Coste")).toBe("sabor-coste");
   });
   it("busca sin tildes ni mayúsculas", () => {
     expect(normalize("Carimañolas")).toContain("carimanolas");

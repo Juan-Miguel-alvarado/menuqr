@@ -24,3 +24,4 @@ Decisiones tomadas sin preguntar, con su motivo.
 20. **Dominio `menuqr-colombia.vercel.app`.** `menuqr.vercel.app` ya era de otra persona. Se quitó la protección de Vercel (login) para que el menú sea público.
 21. **Producción se desplegó desde la rama `feat/menuqr`** para no tocar `main` sin revisión. Cuando se haga merge del PR, cada push a `main` desplegará solo.
 22. **Los tests de integración corren contra el proyecto Supabase real**, usando los usuarios semilla. Limpian los pedidos que crean.
+23. **Tras la revisión:** `place_order` limita los pedidos (una mesa no puede repetir en 20 s; máximo 60 pedidos nuevos en 10 min), devuelve el total real y solo muestra al cliente mensajes propios. El público ya no ve `owner_id` y el dueño solo puede cambiar el *estado* de un pedido. El pedido guardado en el celular toma precio y nombre actuales del menú.

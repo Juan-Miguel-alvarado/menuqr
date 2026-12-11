@@ -25,6 +25,11 @@ export function slugify(text: string): string {
     .replace(/-+$/g, "");
 }
 
+/** Versión para escribir: deja poner guiones al final mientras se escribe. */
+export function slugDraft(text: string): string {
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+/, "").slice(0, 40);
+}
+
 /** Normaliza texto para buscar sin tildes ni mayúsculas. */
 export function normalize(text: string): string {
   return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();

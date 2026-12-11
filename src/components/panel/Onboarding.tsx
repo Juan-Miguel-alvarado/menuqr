@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { slugify } from "@/lib/format";
+import { slugDraft, slugify } from "@/lib/format";
 
 export function Onboarding({ email }: { email: string }) {
   const router = useRouter();
@@ -20,14 +20,15 @@ export function Onboarding({ email }: { email: string }) {
     setError(null);
     const n = Number(tables);
     if (name.trim().length < 2) return setError("Escribe el nombre del restaurante.");
-    if (finalSlug.length < 3) return setError("La dirección web debe tener al menos 3 letras.");
+    const cleanSlug = slugify(finalSlug);
+    if (cleanSlug.length < 3) return setError("La dirección web debe tener al menos 3 letras.");
     if (!Number.isInteger(n) || n < 1 || n > 200) return setError("El número de mesas debe estar entre 1 y 200.");
     setBusy(true);
     const supabase = createClient();
     const { data: userData } = await supabase.auth.getUser();
     const { data: created, error } = await supabase
       .from("restaurants")
-      .insert({ owner_id: userData.user?.id, name: name.trim(), slug: finalSlug, tables_count: n })
+      .insert({ owner_id: userData.user?.id, name: name.trim(), slug: cleanSlug, tables_count: n })
       .select("id")
       .single();
     if (error) {
@@ -43,7 +44,7 @@ export function Onboarding({ email }: { email: string }) {
   return (
     <form onSubmit={submit} className="space-y-6" noValidate>
       <div>
-        <p className="text-base text-muted">Paso 1 de 3 · {email}</p>
+        <p className="text-base text-muted">{email}</p>
         <h1 className="mt-1 text-3xl font-bold">Cuéntanos de tu restaurante</h1>
         <p className="mt-2 text-lg text-muted">Luego agregas tus platos e imprimes los códigos QR.</p>
       </div>
@@ -61,7 +62,7 @@ export function Onboarding({ email }: { email: string }) {
             value={finalSlug}
             onChange={(e) => {
               setSlugTouched(true);
-              setSlug(slugify(e.target.value));
+              setSlug(slugDraft(e.target.value));
             }}
             aria-describedby="slug-ayuda"
           />

@@ -1,6 +1,6 @@
 export type Restaurant = {
   id: string;
-  owner_id: string;
+  owner_id?: string;
   slug: string;
   name: string;
   logo_url: string | null;

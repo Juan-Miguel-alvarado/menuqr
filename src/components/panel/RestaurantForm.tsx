@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { accessibleBrand } from "@/lib/color";
-import { slugify } from "@/lib/format";
+import { slugDraft, slugify } from "@/lib/format";
 import { uploadImage } from "@/lib/image";
 import type { Restaurant } from "@/lib/types";
 
@@ -96,7 +96,7 @@ export function RestaurantForm({ restaurant }: { restaurant: Restaurant }) {
         <label htmlFor="r-slug" className="label">Dirección de tu menú</label>
         <div className="flex items-center gap-2">
           <span className="shrink-0 text-base text-muted">/r/</span>
-          <input id="r-slug" className="field" value={form.slug} onChange={(e) => setForm({ ...form, slug: slugify(e.target.value) })} aria-describedby="r-slug-ayuda" />
+          <input id="r-slug" className="field" value={form.slug} onChange={(e) => setForm({ ...form, slug: slugDraft(e.target.value) })} aria-describedby="r-slug-ayuda" />
         </div>
         <p id="r-slug-ayuda" className="mt-1 text-base text-muted">Ojo: si la cambias, los QR que ya imprimiste dejan de funcionar.</p>
       </div>

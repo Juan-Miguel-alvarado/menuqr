@@ -44,7 +44,7 @@ export function OrderSheet({ restaurant, cart, initialTable, onClose, onChange, 
     setSending(true);
     setError(null);
     const supabase = createClient();
-    const { error: rpcError } = await supabase.rpc("place_order", {
+    const { data, error: rpcError } = await supabase.rpc("place_order", {
       p_slug: restaurant.slug,
       p_table: table,
       p_items: cart.map((l) => ({ dish_id: l.dishId, quantity: l.quantity })),
@@ -52,14 +52,15 @@ export function OrderSheet({ restaurant, cart, initialTable, onClose, onChange, 
     });
     setSending(false);
     if (rpcError) {
+      // P0001 = mensajes propios de place_order (en español y pensados para el cliente).
       setError(
-        rpcError.message && !rpcError.message.startsWith("Failed")
-          ? `${rpcError.message}. Revisa tu pedido e inténtalo otra vez.`
+        rpcError.code === "P0001"
+          ? `${rpcError.message}.`
           : "No pudimos enviar el pedido. Revisa tu conexión e inténtalo otra vez.",
       );
       return;
     }
-    onSent(table, total);
+    onSent(table, (data as { total: number }).total);
   }
 
   return (

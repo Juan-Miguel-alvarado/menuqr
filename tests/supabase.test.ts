@@ -70,14 +70,20 @@ describe.skipIf(!url || !key)("Supabase: flujos críticos y RLS", () => {
   describe("enviar pedido", () => {
     it("un cliente sin cuenta envía un pedido y el total sale de los precios reales", async () => {
       const dish = await availableDish();
-      const { data: id, error } = await anon.rpc("place_order", {
+      const { data: res, error } = await anon.rpc("place_order", {
         p_slug: "sabor-costeno",
         p_table: 3,
         p_items: [{ dish_id: dish.id, quantity: 2, price: 1 }],
         p_note: "Test",
       });
       expect(error).toBeNull();
-      createdOrders.push(id as string);
+      const id = res.id as string;
+      createdOrders.push(id);
+      expect(res.total).toBe(dish.price * 2);
+
+      // La misma mesa no puede mandar otro pedido enseguida (anti-abuso)
+      const again = await anon.rpc("place_order", { p_slug: "sabor-costeno", p_table: 3, p_items: [{ dish_id: dish.id, quantity: 1 }] });
+      expect(again.error?.code).toBe("P0001");
 
       const { data: order } = await demo.from("orders").select("*, order_items(*)").eq("id", id).single();
       expect(order!.table_number).toBe(3);
@@ -94,16 +100,19 @@ describe.skipIf(!url || !key)("Supabase: flujos críticos y RLS", () => {
         { p_slug: "sabor-costeno", p_table: 999, p_items: [{ dish_id: dish.id, quantity: 1 }] },
         { p_slug: "sabor-costeno", p_table: 1, p_items: [] },
         { p_slug: "la-otra-mesa", p_table: 1, p_items: [{ dish_id: dish.id, quantity: 1 }] },
+        { p_slug: "sabor-costeno", p_table: 1, p_items: [{ dish_id: "no-es-uuid", quantity: 1 }] },
       ];
       for (const args of tries) {
         const { error } = await anon.rpc("place_order", args);
-        expect(error, JSON.stringify(args)).not.toBeNull();
+        expect(error?.code, JSON.stringify(args)).toBe("P0001");
       }
     });
 
     it("un visitante no puede leer ni insertar pedidos directamente", async () => {
       const { data } = await anon.from("orders").select("id");
       expect(data).toEqual([]);
+      const { error: ownerCol } = await anon.from("restaurants").select("owner_id").limit(1);
+      expect(ownerCol).not.toBeNull();
       const { error } = await anon.from("orders").insert({ restaurant_id: DEMO_REST, table_number: 1 });
       expect(error).not.toBeNull();
     });
@@ -112,8 +121,12 @@ describe.skipIf(!url || !key)("Supabase: flujos críticos y RLS", () => {
   describe("RLS entre restaurantes", () => {
     it("otro dueño no ve los pedidos de Sabor Costeño", async () => {
       const dish = await availableDish();
-      const { data: id } = await anon.rpc("place_order", { p_slug: "sabor-costeno", p_table: 2, p_items: [{ dish_id: dish.id, quantity: 1 }] });
-      createdOrders.push(id as string);
+      const { data: res } = await anon.rpc("place_order", { p_slug: "sabor-costeno", p_table: 2, p_items: [{ dish_id: dish.id, quantity: 1 }] });
+      const id = res.id as string;
+      createdOrders.push(id);
+      // El dueño solo cambia el estado, no el total
+      const { error: totalEdit } = await demo.from("orders").update({ total: 1 }).eq("id", id);
+      expect(totalEdit).not.toBeNull();
       const { data: mine } = await demo.from("orders").select("id").eq("id", id);
       const { data: theirs } = await other.from("orders").select("id").eq("id", id);
       const { data: items } = await other.from("order_items").select("id").eq("order_id", id);

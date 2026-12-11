@@ -25,7 +25,11 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) ?? "[]") as CartLine[];
-      const valid = saved.filter((l) => dishes.some((d) => d.id === l.dishId && d.available));
+      // Nombre y precio siempre se toman del menú actual, no de lo guardado.
+      const valid = saved.flatMap((l) => {
+        const d = dishes.find((x) => x.id === l.dishId && x.available);
+        return d ? [{ dishId: d.id, name: d.name, price: d.price, quantity: l.quantity }] : [];
+      });
       // eslint-disable-next-line react-hooks/set-state-in-effect -- leer localStorage solo es posible después de montar
       if (valid.length) setCart(valid);
     } catch {
