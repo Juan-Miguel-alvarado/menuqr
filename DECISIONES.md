@@ -18,3 +18,5 @@ Decisiones tomadas sin preguntar, con su motivo.
 14. **La skill `frontend-design` no está instalada en este equipo.** Se aplicaron sus principios a mano: dirección visual "papel cálido + tinta", jerarquía fuerte, alto contraste, mucho espacio.
 15. **Los QR usan el dominio desde donde se abre el panel** (`window.location.origin`). Así funcionan igual en local, en previews y en producción sin configurar nada.
 16. **PDF con QR vectorial, 4 tarjetas por hoja A4 con líneas de corte.** Dibujar el QR como cuadros (no como imagen) bajó el PDF de 19 MB a 29 KB y se imprime nítido. También hay un QR "General (sin mesa)" para el mostrador.
+17. **Pedidos: tablero de 3 columnas** (Nuevo → En preparación → Entregado) que en el celular se apila. Se muestran las últimas 24 horas. Un botón grande avanza cada pedido al siguiente estado.
+18. **Sonido de aviso opcional** (los navegadores bloquean el sonido hasta que la persona toca la página) y el número de pedidos nuevos en el título de la pestaña.
