@@ -90,7 +90,7 @@ export function AuthForm({ mode }: { mode: "entrar" | "registro" }) {
       <button type="submit" className="btn-dark w-full" disabled={busy}>
         {busy ? "Un momento…" : isSignup ? "Crear mi cuenta" : "Entrar"}
       </button>
-      <p className="text-center text-sm text-muted">
+      <p className="text-sm text-muted">
         {isSignup ? (
           <>¿Ya tienes cuenta? <Link href="/entrar" className="font-bold underline">Entra aquí</Link></>
         ) : (
