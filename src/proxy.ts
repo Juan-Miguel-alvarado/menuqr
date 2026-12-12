@@ -25,9 +25,16 @@ export async function proxy(request: NextRequest) {
     url.search = "";
     return NextResponse.redirect(url);
   }
+  // Con sesión abierta, la portada (que es el login) lleva directo al panel.
+  if (data?.claims && request.nextUrl.pathname === "/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/panel";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
   return response;
 }
 
 export const config = {
-  matcher: ["/panel/:path*", "/entrar", "/registro"],
+  matcher: ["/", "/panel/:path*", "/entrar", "/registro"],
 };

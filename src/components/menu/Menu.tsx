@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { formatCOP, normalize } from "@/lib/format";
 import { orderTotal } from "@/lib/whatsapp";
 import type { CartLine, Category, Dish, Restaurant } from "@/lib/types";
 import { OrderSheet } from "./OrderSheet";
+import { LogoMark } from "@/components/brand/Logo";
 
 type Props = {
   restaurant: Restaurant;
@@ -66,7 +68,7 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
 
   if (sent) {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-6 px-6 py-12">
+      <main className="menu-cliente mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-6 px-6 py-12">
         <p className="text-lg font-bold text-ok">Pedido enviado</p>
         <h1 className="text-4xl font-bold leading-tight">¡Listo! La cocina ya recibió tu pedido.</h1>
         <p className="text-xl">
@@ -83,30 +85,37 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
 
   return (
     <>
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-2xl items-center gap-4 px-5 pt-6 pb-5">
-          {restaurant.logo_url ? (
-            <Image
-              src={restaurant.logo_url}
-              alt={`Logo de ${restaurant.name}`}
-              width={64}
-              height={64}
-              className="size-16 shrink-0 rounded-2xl object-cover"
-              priority
-            />
-          ) : null}
-          <div className="min-w-0">
-            <h1 className="text-3xl font-bold leading-tight">{restaurant.name}</h1>
-            {restaurant.schedule ? <p className="text-base text-muted">{restaurant.schedule}</p> : null}
+      <header className="menu-cliente relative overflow-hidden bg-brand text-white">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_1px_1px,white_1.5px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_left,white,transparent_70%)]"
+        />
+        <div className="relative mx-auto max-w-2xl px-5 pt-8 pb-7">
+          <div className="reveal">
+            <div className="flex items-center gap-4">
+              {restaurant.logo_url ? (
+                <Image
+                  src={restaurant.logo_url}
+                  alt={`Logo de ${restaurant.name}`}
+                  width={72}
+                  height={72}
+                  className="size-18 shrink-0 rounded-2xl bg-white object-cover ring-4 ring-white/30"
+                  priority
+                />
+              ) : null}
+              <div className="min-w-0">
+                <h1 className="text-[2.1rem] leading-tight font-extrabold tracking-tight">{restaurant.name}</h1>
+                {restaurant.schedule ? <p className="mt-1 text-base text-white/90">{restaurant.schedule}</p> : null}
+              </div>
+            </div>
+            {initialTable ? (
+              <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-base font-extrabold text-noche">
+                <span className="size-2.5 rounded-full bg-brand" aria-hidden="true" />
+                Estás en la mesa {initialTable}
+              </p>
+            ) : null}
           </div>
         </div>
-        {initialTable ? (
-          <div className="mx-auto max-w-2xl px-5 pb-5">
-            <p className="inline-block rounded-full bg-brand px-4 py-1 text-base font-bold text-white">
-              Estás en la mesa {initialTable}
-            </p>
-          </div>
-        ) : null}
       </header>
 
       <div role="search" className="sticky top-0 z-10 border-b border-line bg-paper/95 backdrop-blur">
@@ -131,7 +140,7 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
                   <li key={c.id} className="shrink-0">
                     <a
                       href={`#cat-${c.id}`}
-                      className="inline-flex min-h-12 items-center rounded-full border-2 border-ink bg-surface px-4 text-base font-bold whitespace-nowrap hover:bg-ink hover:text-white"
+                      className="inline-flex min-h-12 items-center rounded-full border-2 border-noche/80 bg-surface px-5 text-base font-bold whitespace-nowrap transition-colors hover:bg-noche hover:text-white"
                     >
                       {c.name}
                     </a>
@@ -158,14 +167,17 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
 
         {groups.map(({ category, items }) => (
           <section key={category.id} id={`cat-${category.id}`} className="scroll-mt-48 pb-8" aria-labelledby={`h-${category.id}`}>
-            <h2 id={`h-${category.id}`} className="mb-4 text-2xl font-bold">
+            <h2 id={`h-${category.id}`} className="mb-4 flex items-center gap-3 text-2xl font-extrabold tracking-tight">
+              <span className="h-7 w-1.5 rounded-full bg-brand" aria-hidden="true" />
               {category.name}
             </h2>
             <ul className="space-y-4">
-              {items.map((dish) => {
+              {items.map((dish, i) => {
                 const qty = cart.find((l) => l.dishId === dish.id)?.quantity ?? 0;
                 return (
-                  <li key={dish.id} className="card overflow-hidden">
+                  <li key={dish.id}>
+                    <div className="reveal" style={{ "--d": `${Math.min(i, 4) * 0.05}s` } as React.CSSProperties}>
+                    <div className="card overflow-hidden shadow-[0_10px_30px_-18px_rgba(22,18,14,0.35)]">
                     {dish.image_url ? (
                       <div className="relative aspect-[16/9] bg-line/50">
                         <Image
@@ -180,8 +192,8 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
                     ) : null}
                     <div className="p-5">
                       <div className="flex items-start justify-between gap-4">
-                        <h3 className="text-xl font-bold leading-snug">{dish.name}</h3>
-                        <p className="shrink-0 text-xl font-bold">{formatCOP(dish.price)}</p>
+                        <h3 className="text-xl leading-snug font-extrabold">{dish.name}</h3>
+                        <p className="shrink-0 rounded-lg bg-paper px-2.5 py-0.5 text-xl font-extrabold">{formatCOP(dish.price)}</p>
                       </div>
                       {dish.description ? <p className="mt-1 text-lg text-muted">{dish.description}</p> : null}
                       <div className="mt-4">
@@ -208,20 +220,32 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
                         )}
                       </div>
                     </div>
+                    </div>
+                    </div>
                   </li>
                 );
               })}
             </ul>
           </section>
         ))}
+        <footer className="mt-6 flex items-center justify-center gap-2 border-t border-line pt-8 text-base text-muted">
+          <LogoMark className="size-7" />
+          Menú digital hecho con <Link href="/" className="font-bold text-noche underline">MenuQR</Link>
+        </footer>
       </main>
 
       {count > 0 ? (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 p-4 backdrop-blur" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
+        <div className="fixed inset-x-0 bottom-0 z-20 p-3" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
           <div className="mx-auto max-w-2xl">
-            <button className="btn-primary min-h-14 w-full justify-between text-lg" onClick={() => setOpen(true)}>
-              <span>Ver mi pedido ({count})</span>
-              <span>{formatCOP(total)}</span>
+            <button
+              className="btn min-h-16 w-full justify-between rounded-2xl bg-noche px-5 text-lg text-white shadow-2xl ring-1 ring-white/10 hover:bg-black"
+              onClick={() => setOpen(true)}
+            >
+              <span className="flex items-center gap-3">
+                <span className="flex size-9 items-center justify-center rounded-full bg-brand text-base font-extrabold">{count}</span>
+                Ver mi pedido
+              </span>
+              <span className="font-extrabold">{formatCOP(total)}</span>
             </button>
           </div>
         </div>

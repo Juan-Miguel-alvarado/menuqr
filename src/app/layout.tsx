@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const font = Atkinson_Hyperlegible_Next({
+const font = Geist({
   variable: "--font-main",
+  subsets: ["latin"],
+  display: "swap",
+});
+const mono = Geist_Mono({
+  variable: "--font-mono-dm",
   subsets: ["latin"],
   display: "swap",
 });
@@ -16,13 +21,15 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#faf7f2",
+  themeColor: "#fcfcfa",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CO" className={`${font.variable} h-full antialiased`}>
-      <body className="min-h-full">{children}</body>
+    <html lang="es-CO" className={`${font.variable} ${mono.variable} h-full antialiased`}>
+      <body className="min-h-full">
+        {children}
+      </body>
     </html>
   );
 }

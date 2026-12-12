@@ -2,18 +2,33 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { ClipboardList, ExternalLink, LogOut, QrCode, Store, UtensilsCrossed } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { LogoMark } from "@/components/brand/Logo";
+import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { href: "/panel/pedidos", label: "Pedidos" },
-  { href: "/panel/menu", label: "Menú" },
-  { href: "/panel/qr", label: "Códigos QR" },
-  { href: "/panel/restaurante", label: "Mi restaurante" },
+  { href: "/panel/pedidos", label: "Pedidos", icon: ClipboardList },
+  { href: "/panel/menu", label: "Menú", icon: UtensilsCrossed },
+  { href: "/panel/qr", label: "Códigos QR", icon: QrCode },
+  { href: "/panel/restaurante", label: "Mi restaurante", icon: Store },
 ] as const;
 
-export function PanelNav({ name, slug }: { name: string; slug: string }) {
+/** Armazón del panel: menú lateral en PC (como TLC Transport) y barra arriba en el celular. */
+export function PanelShell({
+  name,
+  slug,
+  email,
+  children,
+}: {
+  name: string;
+  slug: string;
+  email: string;
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const router = useRouter();
+  const current = LINKS.find((l) => pathname.startsWith(l.href));
 
   async function logout() {
     await createClient().auth.signOut();
@@ -21,37 +36,75 @@ export function PanelNav({ name, slug }: { name: string; slug: string }) {
     router.refresh();
   }
 
+  const nav = (
+    <ul className="grid grid-cols-2 gap-1 lg:flex lg:flex-col">
+      {LINKS.map(({ href, label, icon: Icon }) => {
+        const active = pathname.startsWith(href);
+        return (
+          <li key={href}>
+            <Link
+              href={href}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-[15px] font-medium transition-colors",
+                active ? "bg-surface font-semibold text-ink shadow-card" : "text-muted hover:bg-surface/70 hover:text-ink",
+              )}
+            >
+              <Icon className="size-4 shrink-0" aria-hidden="true" />
+              {label}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
   return (
-    <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 pt-5">
-        <p className="text-xl font-bold">{name}</p>
-        <div className="flex gap-2">
-          <a href={`/r/${slug}`} target="_blank" rel="noopener noreferrer" className="btn-outline min-h-12 px-4">
-            Ver mi menú
-          </a>
-          <button onClick={logout} className="btn min-h-12 px-4 underline">Salir</button>
+    <div className="min-h-dvh lg:flex">
+      {/* Menú lateral */}
+      <aside className="border-b border-line bg-sidebar lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-60 lg:shrink-0 lg:flex-col lg:border-r lg:border-b-0">
+        <div className="flex items-center gap-3 px-4 py-4">
+          <LogoMark className="size-8" title="MenuQR" />
+          <div className="min-w-0">
+            <p className="truncate text-sm leading-tight font-semibold">{name}</p>
+            <p className="text-xs text-muted">Panel de MenuQR</p>
+          </div>
         </div>
+        <nav aria-label="Secciones del panel" className="px-3 pb-3 lg:flex-1 lg:pt-2">
+          <p className="mb-2 hidden px-3 text-xs font-medium text-muted lg:block">Mi restaurante</p>
+          {nav}
+        </nav>
+        <div className="hidden border-t border-line p-3 lg:block">
+          <p className="truncate px-3 pb-2 text-sm text-muted">{email}</p>
+          <button onClick={logout} className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-[15px] font-medium text-muted hover:bg-surface hover:text-ink">
+            <LogOut className="size-4" aria-hidden="true" />
+            Salir
+          </button>
+        </div>
+      </aside>
+
+      <div className="min-w-0 flex-1">
+        {/* Encabezado con migas */}
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface/80 px-5 py-2.5 backdrop-blur lg:px-8">
+          <nav aria-label="Ruta" className="text-sm">
+            <ol className="flex items-center gap-2">
+              <li className="text-muted">Panel</li>
+              <li aria-hidden="true" className="text-edge">/</li>
+              <li className="font-semibold" aria-current="page">{current?.label ?? "Inicio"}</li>
+            </ol>
+          </nav>
+          <div className="flex gap-2">
+            <a href={`/r/${slug}`} target="_blank" rel="noopener noreferrer" className="btn-outline">
+              <ExternalLink aria-hidden="true" />
+              Ver mi menú
+            </a>
+            <button onClick={logout} className="btn-outline lg:hidden">
+              Salir
+            </button>
+          </div>
+        </header>
+        <main className="mx-auto max-w-6xl px-5 py-8 lg:px-8">{children}</main>
       </div>
-      <nav aria-label="Secciones del panel" className="mx-auto max-w-5xl px-5">
-        <ul className="grid grid-cols-2 gap-x-1 pt-3 sm:flex">
-          {LINKS.map((l) => {
-            const active = pathname.startsWith(l.href);
-            return (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`flex min-h-12 items-center justify-center border-b-4 px-3 sm:px-4 text-base font-bold whitespace-nowrap ${
-                    active ? "border-brand text-ink" : "border-transparent text-muted hover:text-ink"
-                  }`}
-                >
-                  {l.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </header>
+    </div>
   );
 }
