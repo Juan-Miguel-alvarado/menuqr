@@ -1,9 +1,10 @@
 "use client";
 
+import { useReducedMotionSafe } from "@/lib/reduced-motion"
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { STATUS_LABEL, formatCOP } from "@/lib/format";
 import { clock, timeAgo } from "@/lib/time";
 import type { Order, OrderStatus } from "@/lib/types";
@@ -229,7 +230,7 @@ export function OrdersBoard({ restaurantId, slug, initialOrders }: Props) {
 /** Solo los pedidos que acaban de llegar entran con animación. El envoltorio es siempre
  * el mismo para no perder el foco del botón al cambiar de estado. */
 function MaybeAnimate({ on, children }: { on: boolean; children: React.ReactNode }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   return (
     <motion.div
       initial={on && !reduce ? { scale: 0.9, opacity: 0 } : false}

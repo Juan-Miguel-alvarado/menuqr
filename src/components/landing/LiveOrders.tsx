@@ -1,6 +1,7 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
+
+import { useReducedMotionSafe } from "@/lib/reduced-motion"
 import { AnimatedList } from "@/components/ui/animated-list";
 
 const ORDERS = [
@@ -13,7 +14,7 @@ const ORDERS = [
 
 /** Demostración: pedidos que van llegando al panel (una sola vez). */
 export function LiveOrders() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const cards = [...ORDERS].reverse().map((o) => (
         <div key={o.mesa} className="w-full rounded-2xl border border-line bg-surface p-4 shadow-[0_8px_30px_-12px_rgba(22,18,14,0.25)]">
           <div className="flex items-baseline justify-between gap-3">
@@ -30,7 +31,7 @@ export function LiveOrders() {
   if (reduce) {
     return (
       <div className="flex w-full flex-col gap-4" aria-hidden="true">
-        {cards.reverse()}
+        {[...cards].reverse()}
       </div>
     );
   }

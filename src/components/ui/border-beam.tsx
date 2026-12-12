@@ -1,6 +1,7 @@
 "use client"
 
-import { motion, type MotionStyle, type Transition, useReducedMotion } from "motion/react"
+import { useReducedMotionSafe } from "@/lib/reduced-motion"
+import { motion, type MotionStyle, type Transition } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -65,7 +66,7 @@ export const BorderBeam = ({
   borderWidth = 1,
 }: BorderBeamProps) => {
   // MenuQR: sin animación si el sistema pide reducir movimiento
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   if (reduce) return null
 
   return (

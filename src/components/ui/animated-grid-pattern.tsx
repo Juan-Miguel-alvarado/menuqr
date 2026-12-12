@@ -1,5 +1,6 @@
 "use client"
 
+import { useReducedMotionSafe } from "@/lib/reduced-motion"
 import {
   useCallback,
   useEffect,
@@ -8,7 +9,7 @@ import {
   useState,
   type ComponentPropsWithoutRef,
 } from "react"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -124,7 +125,7 @@ export function AnimatedGridPattern({
   }, [])
 
   // MenuQR: cuadros quietos (ocultos) si se pide reducir movimiento
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
 
   return (
     <svg
