@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotionSafe } from "@/lib/reduced-motion"
+import { useReducedMotionSafe } from "@/lib/reduced-motion";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";

@@ -1,7 +1,6 @@
 "use client";
 
-
-import { useReducedMotionSafe } from "@/lib/reduced-motion"
+import { useReducedMotionSafe } from "@/lib/reduced-motion";
 import { AnimatedList } from "@/components/ui/animated-list";
 
 const ORDERS = [
