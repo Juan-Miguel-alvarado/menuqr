@@ -1,6 +1,6 @@
 import { getPanel } from "@/lib/panel";
 import { accessibleBrand } from "@/lib/color";
-import { PanelNav } from "@/components/panel/PanelNav";
+import { PanelShell } from "@/components/panel/PanelNav";
 import { Onboarding } from "@/components/panel/Onboarding";
 
 export default async function PanelLayout({ children }: LayoutProps<"/panel">) {
@@ -14,8 +14,9 @@ export default async function PanelLayout({ children }: LayoutProps<"/panel">) {
   }
   return (
     <div style={{ "--brand": accessibleBrand(restaurant.primary_color) } as React.CSSProperties}>
-      <PanelNav name={restaurant.name} slug={restaurant.slug} />
-      <main className="mx-auto max-w-5xl px-5 py-8">{children}</main>
+      <PanelShell name={restaurant.name} slug={restaurant.slug} email={email}>
+        {children}
+      </PanelShell>
     </div>
   );
 }

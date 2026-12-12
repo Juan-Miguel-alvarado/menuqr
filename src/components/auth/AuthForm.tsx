@@ -85,12 +85,12 @@ export function AuthForm({ mode }: { mode: "entrar" | "registro" }) {
         {isSignup ? <p id="password-ayuda" className="mt-1 text-base text-muted">Mínimo 8 caracteres.</p> : null}
       </div>
       {error ? (
-        <p role="alert" className="rounded-xl border-2 border-danger bg-red-50 p-4 text-lg text-danger">{error}</p>
+        <p role="alert" className="rounded-lg border border-danger bg-red-50 p-4 text-lg text-danger">{error}</p>
       ) : null}
       <button type="submit" className="btn-mango w-full min-h-14 text-lg" disabled={busy}>
         {busy ? "Un momento…" : isSignup ? "Crear mi cuenta" : "Entrar"}
       </button>
-      <p className="text-lg">
+      <p className="text-center text-base text-muted">
         {isSignup ? (
           <>¿Ya tienes cuenta? <Link href="/entrar" className="font-bold underline">Entra aquí</Link></>
         ) : (

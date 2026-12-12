@@ -3,28 +3,30 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Marca: crema, espresso y terracota (misma familia que Confeti) */
-  --paper: #f5efe7;
-  --surface: #fffcf8;
-  --ink: #211c18;
-  --noche: #211c18;
-  --crema: #f5efe7;
-  --mango: #e3a27c;
-  --accent: #e3a27c;
-  --accent-soft: #f2d3bf;
-  --accent-deep: #b4673f;
-  --accent-dark: #5b3222;
-  --muted: #5a524c;
-  --line: #e3d8ca;
-  --edge: #857a70;
+  /* Grises cálidos y sobrios, como TLC Transport */
+  --paper: #fcfcfa;
+  --surface: #ffffff;
+  --sidebar: #f7f6f3;
+  --ink: #1c1b19;
+  --noche: #1c1b19;
+  --crema: #fafaf8;
+  --mango: #ea580c;
+  --accent: #ea580c;
+  --accent-soft: #fff7ed;
+  --accent-deep: #c2410c;
+  --accent-dark: #9a3412;
+  --muted: #625e58;
+  --line: #e8e6e1;
+  --edge: #8b867f;
   --brand: #b4361c;
-  --ok: #166534;
-  --warn: #92400e;
+  --ok: #047857;
+  --warn: #b45309;
   --danger: #b91c1c;
 }
 
 @theme inline {
   --color-paper: var(--paper);
+  --color-sidebar: var(--sidebar);
   --color-noche: var(--noche);
   --color-crema: var(--crema);
   --color-mango: var(--mango);
@@ -66,13 +68,6 @@
   65%, 85% { transform: translateZ(0) rotate(270deg); }
   100% { transform: translateZ(0) rotate(360deg); }
 }
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-  50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
-}
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
-}
 @keyframes reveal {
   from { opacity: 0; transform: translateY(10px); filter: blur(6px); }
 }
@@ -100,19 +95,8 @@ body {
 }
 
 /* Entrada suave solo con CSS: sin JavaScript el contenido se ve igual. */
-/* Puntos de semitono */
-.halftone {
-  background-image: radial-gradient(var(--accent-dark) 28%, transparent 30%);
-  background-size: 9px 9px;
-}
 
 @media (prefers-reduced-motion: no-preference) {
-  .float {
-    animation: float 6s ease-in-out infinite;
-  }
-  .spin-slow {
-    animation: spin-slow 18s linear infinite;
-  }
   .reveal {
     animation: reveal 0.6s ease-out both;
     animation-delay: var(--d, 0s);
@@ -128,31 +112,39 @@ body {
   }
 }
 
+/* Sombra de tarjeta en capas (como TLC) */
+@utility shadow-card {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.03), 0 2px 4px rgb(0 0 0 / 0.03), 0 4px 8px rgb(0 0 0 / 0.02);
+}
+@utility shadow-card-hover {
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.04), 0 4px 8px rgb(0 0 0 / 0.04), 0 8px 16px rgb(0 0 0 / 0.03);
+}
+
 /* Botones grandes y claros en toda la app */
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2 text-center text-base leading-snug font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-2 text-center text-base leading-snug font-semibold whitespace-normal transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:size-5 [&_svg]:shrink-0;
 }
 @utility btn-primary {
-  @apply btn bg-brand text-white hover:brightness-95 active:brightness-90;
+  @apply btn bg-brand text-white shadow-sm hover:brightness-95 active:brightness-90;
 }
 @utility btn-dark {
-  @apply btn bg-ink text-crema hover:bg-accent-dark;
+  @apply btn bg-gradient-to-b from-ink to-ink/90 text-white shadow-sm hover:from-ink/95 hover:to-ink/85;
 }
 @utility btn-outline {
-  @apply btn border-2 border-ink bg-surface text-ink hover:bg-paper;
+  @apply btn border border-edge bg-surface text-ink shadow-sm hover:bg-sidebar;
 }
 @utility btn-danger {
-  @apply btn border-2 border-danger bg-surface text-danger hover:bg-red-50;
+  @apply btn border border-danger bg-surface text-danger shadow-sm hover:bg-red-50;
 }
 @utility field {
-  @apply block min-h-12 w-full rounded-xl border-2 border-edge bg-surface px-4 py-2 text-base text-ink placeholder:text-muted focus:border-ink focus:outline-none;
+  @apply block min-h-12 w-full rounded-lg border border-edge bg-surface px-4 py-2 text-base text-ink shadow-sm placeholder:text-muted focus:border-ink focus:outline-none;
 }
 @utility label {
-  @apply mb-1 block text-base font-bold;
+  @apply mb-1.5 block text-base font-semibold;
 }
 @utility card {
-  @apply rounded-2xl border border-line bg-surface;
+  @apply rounded-xl border border-line bg-surface shadow-card;
 }
 @utility btn-mango {
-  @apply btn bg-mango text-noche hover:brightness-105 active:brightness-95;
+  @apply btn-dark;
 }

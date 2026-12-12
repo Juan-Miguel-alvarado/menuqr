@@ -1,16 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Urbanist } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const font = Urbanist({
+const font = Geist({
   variable: "--font-main",
   subsets: ["latin"],
   display: "swap",
 });
-const mono = DM_Mono({
+const mono = Geist_Mono({
   variable: "--font-mono-dm",
   subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -22,7 +21,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f5efe7",
+  themeColor: "#fcfcfa",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
