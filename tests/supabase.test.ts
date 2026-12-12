@@ -71,7 +71,7 @@ describe.skipIf(!url || !key)("Supabase: flujos críticos y RLS", () => {
     it("un cliente sin cuenta envía un pedido y el total sale de los precios reales", async () => {
       const dish = await availableDish();
       const { data: res, error } = await anon.rpc("place_order", {
-        p_slug: "fogon-de-la-abuela",
+        p_slug: "sabor-costeno",
         p_table: 3,
         p_items: [{ dish_id: dish.id, quantity: 2, price: 1 }],
         p_note: "Test",
@@ -82,7 +82,7 @@ describe.skipIf(!url || !key)("Supabase: flujos críticos y RLS", () => {
       expect(res.total).toBe(dish.price * 2);
 
       // La misma mesa no puede mandar otro pedido enseguida (anti-abuso)
-      const again = await anon.rpc("place_order", { p_slug: "fogon-de-la-abuela", p_table: 3, p_items: [{ dish_id: dish.id, quantity: 1 }] });
+      const again = await anon.rpc("place_order", { p_slug: "sabor-costeno", p_table: 3, p_items: [{ dish_id: dish.id, quantity: 1 }] });
       expect(again.error?.code).toBe("P0001");
 
       const { data: order } = await demo.from("orders").select("*, order_items(*)").eq("id", id).single();
@@ -96,11 +96,11 @@ describe.skipIf(!url || !key)("Supabase: flujos críticos y RLS", () => {
       const { data: soldOut } = await anon.from("dishes").select("id").eq("restaurant_id", DEMO_REST).eq("available", false).limit(1).single();
       const dish = await availableDish();
       const tries = [
-        { p_slug: "fogon-de-la-abuela", p_table: 1, p_items: [{ dish_id: soldOut!.id, quantity: 1 }] },
-        { p_slug: "fogon-de-la-abuela", p_table: 999, p_items: [{ dish_id: dish.id, quantity: 1 }] },
-        { p_slug: "fogon-de-la-abuela", p_table: 1, p_items: [] },
+        { p_slug: "sabor-costeno", p_table: 1, p_items: [{ dish_id: soldOut!.id, quantity: 1 }] },
+        { p_slug: "sabor-costeno", p_table: 999, p_items: [{ dish_id: dish.id, quantity: 1 }] },
+        { p_slug: "sabor-costeno", p_table: 1, p_items: [] },
         { p_slug: "la-otra-mesa", p_table: 1, p_items: [{ dish_id: dish.id, quantity: 1 }] },
-        { p_slug: "fogon-de-la-abuela", p_table: 1, p_items: [{ dish_id: "no-es-uuid", quantity: 1 }] },
+        { p_slug: "sabor-costeno", p_table: 1, p_items: [{ dish_id: "no-es-uuid", quantity: 1 }] },
       ];
       for (const args of tries) {
         const { error } = await anon.rpc("place_order", args);
@@ -119,9 +119,9 @@ describe.skipIf(!url || !key)("Supabase: flujos críticos y RLS", () => {
   });
 
   describe("RLS entre restaurantes", () => {
-    it("otro dueño no ve los pedidos de Fogón de la Abuela", async () => {
+    it("otro dueño no ve los pedidos de Sabor Costeño", async () => {
       const dish = await availableDish();
-      const { data: res } = await anon.rpc("place_order", { p_slug: "fogon-de-la-abuela", p_table: 2, p_items: [{ dish_id: dish.id, quantity: 1 }] });
+      const { data: res } = await anon.rpc("place_order", { p_slug: "sabor-costeno", p_table: 2, p_items: [{ dish_id: dish.id, quantity: 1 }] });
       const id = res.id as string;
       createdOrders.push(id);
       // El dueño solo cambia el estado, no el total

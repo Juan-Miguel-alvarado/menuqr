@@ -13,7 +13,7 @@ Menú digital con código QR para restaurantes pequeños en Colombia.
 
 | Qué | Dónde |
 | --- | --- |
-| Menú de ejemplo (mesa 5) | `https://menuqr-colombia.vercel.app/r/fogon-de-la-abuela?mesa=5` |
+| Menú de ejemplo (mesa 5) | `https://menuqr-colombia.vercel.app/r/sabor-costeno?mesa=5` |
 | Panel del restaurante | `https://menuqr-colombia.vercel.app/entrar` |
 | Usuario demo | `demo@menuqr.app` |
 | Contraseña demo | `SaborCosteno2026` |
@@ -22,7 +22,7 @@ Abre el menú en el celular, envía un pedido y míralo llegar en el panel desde
 
 ## Capturas
 
-![Página de inicio](docs/inicio.png)
+![Inicio de sesión](docs/inicio.png)
 
 ### En el celular (360 px)
 
@@ -40,7 +40,8 @@ Hoja de QR para imprimir (4 por hoja):
 - Supabase: Auth, Postgres con RLS en todas las tablas, Storage (fotos) y Realtime (pedidos)
 - `qrcode` + `jspdf` en el navegador para los QR y el PDF
 - `@dnd-kit` para ordenar arrastrando (también con teclado)
-- [Magic UI](https://magicui.design) (con `motion`) para las animaciones: BlurFade, Marquee, AnimatedList, BorderBeam, NumberTicker, AnimatedGridPattern, DotPattern, Iphone y el botón con brillo. Todas respetan “reducir movimiento”.
+- `motion` para la entrada de los pedidos nuevos en el panel (respeta “reducir movimiento”).
+- `lucide-react` para los íconos, siempre junto a un texto.
 - Deploy en Vercel (ver [DECISIONES.md](DECISIONES.md))
 
 ## Correrlo en tu PC
@@ -58,7 +59,7 @@ npm run dev                  # http://localhost:3000
 ### Base de datos
 
 1. Ejecuta en orden los archivos de `supabase/migrations/` (en el SQL Editor de Supabase o con `supabase db push`).
-2. Ejecuta `supabase/seed.sql` para crear el restaurante demo "Fogón de la Abuela" (4 categorías, 15 platos), sus usuarios y un segundo restaurante para los tests.
+2. Ejecuta `supabase/seed.sql` para crear el restaurante demo "Sabor Costeño" (4 categorías, 15 platos), sus usuarios y un segundo restaurante para los tests.
 3. En Supabase → Authentication → Sign In / Providers → Email, apaga **Confirm email** si quieres que los restaurantes nuevos entren sin confirmar el correo (recomendado para el flujo de 10 minutos).
 
 ### Variables de entorno
