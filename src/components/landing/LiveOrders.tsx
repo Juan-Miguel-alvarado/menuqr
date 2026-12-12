@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import { AnimatedList } from "@/components/ui/animated-list";
 
 const ORDERS = [
@@ -11,16 +11,10 @@ const ORDERS = [
   { mesa: 1, items: "2 × Cocadas · 1 × Enyucado", total: "$16.000", hace: "hace 5 min" },
 ];
 
-/** Demostración: pedidos que van llegando al panel (se repite). */
+/** Demostración: pedidos que van llegando al panel (una sola vez). */
 export function LiveOrders() {
-  const [round, setRound] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setRound((r) => r + 1), 12000);
-    return () => clearInterval(t);
-  }, []);
-  return (
-    <AnimatedList key={round} delay={1600} className="w-full" aria-hidden="true">
-      {[...ORDERS].reverse().map((o) => (
+  const reduce = useReducedMotion();
+  const cards = [...ORDERS].reverse().map((o) => (
         <div key={o.mesa} className="w-full rounded-2xl border border-line bg-surface p-4 shadow-[0_8px_30px_-12px_rgba(22,18,14,0.25)]">
           <div className="flex items-baseline justify-between gap-3">
             <p className="text-xl font-extrabold">Mesa {o.mesa}</p>
@@ -32,7 +26,17 @@ export function LiveOrders() {
             <span className="text-lg font-extrabold">{o.total}</span>
           </div>
         </div>
-      ))}
+  ));
+  if (reduce) {
+    return (
+      <div className="flex w-full flex-col gap-4" aria-hidden="true">
+        {cards.reverse()}
+      </div>
+    );
+  }
+  return (
+    <AnimatedList delay={1600} className="w-full" aria-hidden="true">
+      {cards}
     </AnimatedList>
   );
 }

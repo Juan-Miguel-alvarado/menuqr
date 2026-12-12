@@ -7,7 +7,6 @@ import { formatCOP, normalize } from "@/lib/format";
 import { orderTotal } from "@/lib/whatsapp";
 import type { CartLine, Category, Dish, Restaurant } from "@/lib/types";
 import { OrderSheet } from "./OrderSheet";
-import { BlurFade } from "@/components/ui/blur-fade";
 import { LogoMark } from "@/components/brand/Logo";
 
 type Props = {
@@ -92,7 +91,7 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
           className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_1px_1px,white_1.5px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_left,white,transparent_70%)]"
         />
         <div className="relative mx-auto max-w-2xl px-5 pt-8 pb-7">
-          <BlurFade>
+          <div className="reveal">
             <div className="flex items-center gap-4">
               {restaurant.logo_url ? (
                 <Image
@@ -115,7 +114,7 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
                 Estás en la mesa {initialTable}
               </p>
             ) : null}
-          </BlurFade>
+          </div>
         </div>
       </header>
 
@@ -177,7 +176,7 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
                 const qty = cart.find((l) => l.dishId === dish.id)?.quantity ?? 0;
                 return (
                   <li key={dish.id}>
-                    <BlurFade inView delay={Math.min(i, 4) * 0.05} offset={12}>
+                    <div className="reveal" style={{ "--d": `${Math.min(i, 4) * 0.05}s` } as React.CSSProperties}>
                     <div className="card overflow-hidden shadow-[0_10px_30px_-18px_rgba(22,18,14,0.35)]">
                     {dish.image_url ? (
                       <div className="relative aspect-[16/9] bg-line/50">
@@ -222,7 +221,7 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
                       </div>
                     </div>
                     </div>
-                    </BlurFade>
+                    </div>
                   </li>
                 );
               })}

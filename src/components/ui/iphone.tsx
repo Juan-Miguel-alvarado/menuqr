@@ -78,6 +78,9 @@ export function Iphone({
           <img
             src={src}
             alt=""
+            width={433}
+            height={882}
+            fetchPriority="high"
             className="block size-full object-cover object-top"
           />
         </div>

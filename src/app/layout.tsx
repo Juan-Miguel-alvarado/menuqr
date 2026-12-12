@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import "./globals.css";
-import { MotionProvider } from "@/components/brand/MotionProvider";
 
 const font = Atkinson_Hyperlegible_Next({
   variable: "--font-main",
@@ -24,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-CO" className={`${font.variable} h-full antialiased`}>
       <body className="min-h-full">
-        <MotionProvider>{children}</MotionProvider>
+        {children}
       </body>
     </html>
   );

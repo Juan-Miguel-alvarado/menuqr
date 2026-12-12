@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { AnimatedListItem } from "@/components/ui/animated-list";
+import { motion, useReducedMotion } from "motion/react";
 import { STATUS_LABEL, formatCOP } from "@/lib/format";
 import { clock, timeAgo } from "@/lib/time";
 import type { Order, OrderStatus } from "@/lib/types";
@@ -226,7 +226,17 @@ export function OrdersBoard({ restaurantId, slug, initialOrders }: Props) {
   );
 }
 
-/** Solo los pedidos que acaban de llegar entran con animación. */
+/** Solo los pedidos que acaban de llegar entran con animación. El envoltorio es siempre
+ * el mismo para no perder el foco del botón al cambiar de estado. */
 function MaybeAnimate({ on, children }: { on: boolean; children: React.ReactNode }) {
-  return on ? <AnimatedListItem>{children}</AnimatedListItem> : <>{children}</>;
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      initial={on && !reduce ? { scale: 0.9, opacity: 0 } : false}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 350, damping: 40 }}
+    >
+      {children}
+    </motion.div>
+  );
 }

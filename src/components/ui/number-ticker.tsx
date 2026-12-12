@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, type ComponentPropsWithoutRef } from "react"
-import { useInView, useMotionValue, useSpring } from "motion/react"
+import { useInView, useMotionValue, useReducedMotion, useSpring } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -28,6 +28,8 @@ export function NumberTicker({
     damping: 60,
     stiffness: 100,
   })
+  // MenuQR: muestra el número final si se pide reducir movimiento
+  const reduce = useReducedMotion()
   const isInView = useInView(ref, { once: true, margin: "0px" })
 
   useEffect(() => {
@@ -50,7 +52,7 @@ export function NumberTicker({
     () =>
       springValue.on("change", (latest) => {
         if (ref.current) {
-          ref.current.textContent = Intl.NumberFormat("en-US", {
+          ref.current.textContent = Intl.NumberFormat("es-CO", {
             minimumFractionDigits: decimalPlaces,
             maximumFractionDigits: decimalPlaces,
           }).format(Number(latest.toFixed(decimalPlaces)))
@@ -68,7 +70,7 @@ export function NumberTicker({
       )}
       {...props}
     >
-      {startValue}
+      {reduce ? value : startValue}
     </span>
   )
 }

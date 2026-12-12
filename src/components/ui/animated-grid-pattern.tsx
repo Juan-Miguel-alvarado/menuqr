@@ -8,7 +8,7 @@ import {
   useState,
   type ComponentPropsWithoutRef,
 } from "react"
-import { motion } from "motion/react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -123,6 +123,9 @@ export function AnimatedGridPattern({
     }
   }, [])
 
+  // MenuQR: cuadros quietos (ocultos) si se pide reducir movimiento
+  const reduce = useReducedMotion()
+
   return (
     <svg
       ref={containerRef}
@@ -154,7 +157,7 @@ export function AnimatedGridPattern({
         {squares.map(({ pos: [squareX, squareY], id, iteration }, index) => (
           <motion.rect
             initial={{ opacity: 0 }}
-            animate={{ opacity: maxOpacity }}
+            animate={{ opacity: reduce ? 0 : maxOpacity }}
             transition={{
               duration,
               repeat: 1,
