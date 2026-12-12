@@ -12,9 +12,9 @@ export function AuthShell({ title, intro, children }: { title: string; intro: st
           <Logo />
         </Link>
       </header>
-      <main className="reveal card w-full max-w-md p-6 sm:p-8">
-        <h1 className="text-center text-3xl font-bold tracking-tight">{title}</h1>
-        <p className="mt-2 mb-8 text-center text-base text-muted">{intro}</p>
+      <main className="reveal card w-full max-w-sm p-6">
+        <h1 className="text-center text-2xl font-semibold tracking-tight">{title}</h1>
+        <p className="mt-1.5 mb-6 text-center text-[15px] text-muted">{intro}</p>
         {children}
       </main>
       <footer className="mt-8 text-sm text-muted">Hecho en Colombia</footer>

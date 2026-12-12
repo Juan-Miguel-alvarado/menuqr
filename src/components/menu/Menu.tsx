@@ -68,7 +68,7 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
 
   if (sent) {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-6 px-6 py-12">
+      <main className="menu-cliente mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-6 px-6 py-12">
         <p className="text-lg font-bold text-ok">Pedido enviado</p>
         <h1 className="text-4xl font-bold leading-tight">¡Listo! La cocina ya recibió tu pedido.</h1>
         <p className="text-xl">
@@ -85,7 +85,7 @@ export function Menu({ restaurant, categories, dishes, initialTable }: Props) {
 
   return (
     <>
-      <header className="relative overflow-hidden bg-brand text-white">
+      <header className="menu-cliente relative overflow-hidden bg-brand text-white">
         <div
           aria-hidden="true"
           className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_1px_1px,white_1.5px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_left,white,transparent_70%)]"

@@ -42,10 +42,10 @@ function SectionHead({ id, kicker, title, text }: { id: string; kicker: string; 
   return (
     <div className="reveal mx-auto mb-12 max-w-2xl text-center">
       <Kicker>{kicker}</Kicker>
-      <h2 id={id} className="mt-3 text-4xl font-bold tracking-tight md:text-5xl">
+      <h2 id={id} className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
         {title}
       </h2>
-      {text ? <p className="mt-4 text-lg text-muted">{text}</p> : null}
+      {text ? <p className="mt-3 text-base text-muted">{text}</p> : null}
     </div>
   );
 }
@@ -53,13 +53,13 @@ function SectionHead({ id, kicker, title, text }: { id: string; kicker: string; 
 export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <Link href="/" aria-label="MenuQR, inicio" className="rounded-lg">
           <Logo />
         </Link>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
           {NAV.map((l) => (
-            <a key={l.href} href={l.href} className="inline-flex min-h-12 items-center rounded-lg px-3 text-base font-medium text-muted hover:bg-sidebar hover:text-ink">
+            <a key={l.href} href={l.href} className="inline-flex min-h-12 items-center rounded-lg px-3 text-[15px] font-medium text-muted hover:bg-sidebar hover:text-ink">
               {l.label}
             </a>
           ))}
@@ -77,23 +77,23 @@ export function Hero() {
   return (
     <section aria-labelledby="titulo" className="relative isolate overflow-hidden">
       <DotPattern className="-z-10 text-ink/10 [mask-image:radial-gradient(60%_50%_at_50%_0%,white,transparent)]" />
-      <div className="mx-auto max-w-6xl px-5 pt-16 pb-20 text-center md:pt-24">
+      <div className="mx-auto max-w-6xl px-5 pt-14 pb-16 text-center md:pt-20">
         <p className="reveal inline-flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-800">
           <span className="size-2 rounded-full bg-emerald-600" aria-hidden="true" />
           Gratis para restaurantes pequeños
         </p>
-        <h1 id="titulo" className="reveal mx-auto mt-6 max-w-4xl text-[2.6rem] leading-[1.05] font-bold tracking-tight sm:text-5xl md:text-7xl" style={d(0.08)}>
+        <h1 id="titulo" className="reveal mx-auto mt-6 max-w-4xl text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl md:text-6xl" style={d(0.08)}>
           Tu menú con QR y los pedidos de cada mesa, en un solo lugar.
         </h1>
-        <p className="reveal mx-auto mt-6 max-w-2xl text-xl text-muted" style={d(0.16)}>
+        <p className="reveal mx-auto mt-5 max-w-xl text-lg text-muted" style={d(0.16)}>
           El cliente escanea, ve los platos con foto y precio y te envía el pedido. Tú lo ves llegar al instante en tu panel.
         </p>
         <div className="reveal mt-9 flex flex-col justify-center gap-3 sm:flex-row" style={d(0.24)}>
-          <Link href="/registro" className="btn-dark min-h-14 px-7 text-lg">
+          <Link href="/registro" className="btn-dark">
             Crear mi menú gratis
             <ArrowRight aria-hidden="true" />
           </Link>
-          <Link href={DEMO} className="btn-outline min-h-14 px-7 text-lg">
+          <Link href={DEMO} className="btn-outline">
             Ver un menú de ejemplo
           </Link>
         </div>
@@ -136,14 +136,14 @@ export function Stats() {
     <section aria-label="MenuQR en números" className="mx-auto max-w-6xl px-5 py-20">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {STATS.map(({ label, value, sub, icon: Icon, tint }, i) => (
-          <div key={label} className="reveal card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover" style={d(i * 0.05)}>
+          <div key={label} className="reveal card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover" style={d(i * 0.05)}>
             <div className="flex items-center justify-between">
               <p className="text-base font-medium text-muted">{label}</p>
               <span className={cn("flex size-10 items-center justify-center rounded-lg", tint)}>
                 <Icon className="size-5" aria-hidden="true" />
               </span>
             </div>
-            <p className="mt-3 text-4xl font-bold tracking-tight tabular-nums">{value}</p>
+            <p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums">{value}</p>
             <p className="mt-1 text-base text-muted">{sub}</p>
           </div>
         ))}
@@ -177,7 +177,7 @@ const MODULES = [
 
 export function Modules() {
   return (
-    <section id="modulos" aria-labelledby="modulos-t" className="scroll-mt-20 border-t border-line bg-surface py-24">
+    <section id="modulos" aria-labelledby="modulos-t" className="scroll-mt-20 border-t border-line bg-surface py-20">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHead id="modulos-t" kicker="Qué incluye" title="Todo lo que tu restaurante necesita" text="Un panel sencillo, pensado para usarlo con prisa y desde el celular." />
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -190,7 +190,7 @@ export function Modules() {
               <span className={cn("flex size-11 items-center justify-center rounded-lg", tint)}>
                 <Icon className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-5 text-xl font-semibold tracking-tight">{title}</h3>
+              <h3 className="mt-4 text-lg font-semibold tracking-tight">{title}</h3>
               <p className="mt-2 text-base text-muted">{text}</p>
               {links ? (
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -211,16 +211,16 @@ export function Modules() {
 
 export function HowItWorks() {
   return (
-    <section id="como" aria-labelledby="como-t" className="scroll-mt-20 py-24">
+    <section id="como" aria-labelledby="como-t" className="scroll-mt-20 py-20">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHead id="como-t" kicker="Cómo funciona" title="Listo en cuatro pasos" />
         <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
             <li key={s.title} className="reveal card p-6" style={d(i * 0.06)}>
-              <span className="flex size-10 items-center justify-center rounded-lg bg-ink font-mono text-base font-semibold text-white">
+              <span className="flex size-8 items-center justify-center rounded-md bg-ink font-mono text-sm font-semibold text-white">
                 {i + 1}
               </span>
-              <h3 className="mt-5 text-xl font-semibold tracking-tight">{s.title}</h3>
+              <h3 className="mt-4 text-lg font-semibold tracking-tight">{s.title}</h3>
               <p className="mt-2 text-base text-muted">{s.text}</p>
             </li>
           ))}
@@ -233,7 +233,7 @@ export function HowItWorks() {
 /** Celulares con menús de ejemplo que pasan solos (Magic UI Marquee + Iphone). */
 export function Examples() {
   return (
-    <section id="ejemplos" aria-labelledby="ejemplos-t" className="scroll-mt-20 overflow-hidden border-y border-line bg-surface py-24">
+    <section id="ejemplos" aria-labelledby="ejemplos-t" className="scroll-mt-20 overflow-hidden border-y border-line bg-surface py-20">
       <div className="px-5">
         <SectionHead id="ejemplos-t" kicker="Ejemplos" title="Un menú para cada restaurante" text="Panadería, asadero o comida de mar: cada menú lleva tu nombre, tus fotos y tu color." />
       </div>
@@ -257,7 +257,7 @@ export function Examples() {
 
 export function Demo() {
   return (
-    <section aria-labelledby="probar-t" className="mx-auto max-w-6xl px-5 py-24">
+    <section aria-labelledby="probar-t" className="mx-auto max-w-6xl px-5 py-20">
       <div className="reveal on-dark relative isolate overflow-hidden rounded-2xl bg-ink p-8 text-white shadow-card md:p-12">
         <DotPattern className="-z-10 text-white/10 [mask-image:radial-gradient(60%_80%_at_100%_0%,white,transparent)]" />
         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
@@ -266,10 +266,10 @@ export function Demo() {
               <BellRing className="size-4" aria-hidden="true" />
               Pruébalo sin registrarte
             </p>
-            <h2 id="probar-t" className="mt-5 text-4xl font-bold tracking-tight md:text-5xl">
+            <h2 id="probar-t" className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
               Entra al panel de ejemplo y haz un pedido.
             </h2>
-            <p className="mt-4 max-w-lg text-lg text-white/80">
+            <p className="mt-3 max-w-lg text-base text-white/80">
               Abre el menú en tu celular, pide algo y mira cómo llega al panel en menos de un segundo.
             </p>
           </div>
@@ -303,11 +303,11 @@ export function Faq() {
         <div className="card divide-y divide-line">
           {FAQS.map((x, i) => (
             <details key={x.q} open={i === 0} className="group">
-              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-6 px-5 py-4 text-base font-semibold [&::-webkit-details-marker]:hidden">
                 {x.q}
                 <Plus className="size-5 shrink-0 text-muted transition-transform group-open:rotate-45" aria-hidden="true" />
               </summary>
-              <p className="-mt-1 px-6 pb-5 text-base text-muted">{x.a}</p>
+              <p className="-mt-1 px-5 pb-4 text-[15px] text-muted">{x.a}</p>
             </details>
           ))}
         </div>

@@ -87,10 +87,10 @@ export function AuthForm({ mode }: { mode: "entrar" | "registro" }) {
       {error ? (
         <p role="alert" className="rounded-lg border border-danger bg-red-50 p-4 text-lg text-danger">{error}</p>
       ) : null}
-      <button type="submit" className="btn-mango w-full min-h-14 text-lg" disabled={busy}>
+      <button type="submit" className="btn-dark w-full" disabled={busy}>
         {busy ? "Un momento…" : isSignup ? "Crear mi cuenta" : "Entrar"}
       </button>
-      <p className="text-center text-base text-muted">
+      <p className="text-center text-sm text-muted">
         {isSignup ? (
           <>¿Ya tienes cuenta? <Link href="/entrar" className="font-bold underline">Entra aquí</Link></>
         ) : (
