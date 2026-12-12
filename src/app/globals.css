@@ -3,15 +3,20 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --paper: #fbf6ec;
-  --surface: #ffffff;
-  --ink: #16120e;
-  --noche: #16120e;
-  --crema: #fbf6ec;
-  --mango: #ff7a1a;
-  --muted: #57534e;
-  --line: #e8dfcf;
-  --edge: #78716c;
+  /* Marca: crema, espresso y terracota (misma familia que Confeti) */
+  --paper: #f5efe7;
+  --surface: #fffcf8;
+  --ink: #211c18;
+  --noche: #211c18;
+  --crema: #f5efe7;
+  --mango: #e3a27c;
+  --accent: #e3a27c;
+  --accent-soft: #f2d3bf;
+  --accent-deep: #b4673f;
+  --accent-dark: #5b3222;
+  --muted: #5a524c;
+  --line: #e3d8ca;
+  --edge: #857a70;
   --brand: #b4361c;
   --ok: #166534;
   --warn: #92400e;
@@ -23,6 +28,10 @@
   --color-noche: var(--noche);
   --color-crema: var(--crema);
   --color-mango: var(--mango);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-dark: var(--accent-dark);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
@@ -33,6 +42,7 @@
   --color-warn: var(--warn);
   --color-danger: var(--danger);
   --font-sans: var(--font-main);
+  --font-mono: var(--font-mono-dm);
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
   --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
@@ -55,6 +65,13 @@
   15%, 35% { transform: translateZ(0) rotate(90deg); }
   65%, 85% { transform: translateZ(0) rotate(270deg); }
   100% { transform: translateZ(0) rotate(360deg); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
 }
 @keyframes reveal {
   from { opacity: 0; transform: translateY(10px); filter: blur(6px); }
@@ -83,7 +100,19 @@ body {
 }
 
 /* Entrada suave solo con CSS: sin JavaScript el contenido se ve igual. */
+/* Puntos de semitono */
+.halftone {
+  background-image: radial-gradient(var(--accent-dark) 28%, transparent 30%);
+  background-size: 9px 9px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .spin-slow {
+    animation: spin-slow 18s linear infinite;
+  }
   .reveal {
     animation: reveal 0.6s ease-out both;
     animation-delay: var(--d, 0s);
@@ -101,13 +130,13 @@ body {
 
 /* Botones grandes y claros en toda la app */
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-2 text-center text-base leading-snug font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2 text-center text-base leading-snug font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
   @apply btn bg-brand text-white hover:brightness-95 active:brightness-90;
 }
 @utility btn-dark {
-  @apply btn bg-ink text-white hover:bg-black;
+  @apply btn bg-ink text-crema hover:bg-accent-dark;
 }
 @utility btn-outline {
   @apply btn border-2 border-ink bg-surface text-ink hover:bg-paper;

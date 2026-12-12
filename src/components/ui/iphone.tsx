@@ -19,6 +19,7 @@ const RADIUS_V = (SCREEN_RADIUS / SCREEN_HEIGHT) * 100
 export interface IphoneProps extends HTMLAttributes<HTMLDivElement> {
   src?: string
   videoSrc?: string
+  children?: React.ReactNode
 }
 
 export function Iphone({
@@ -26,10 +27,12 @@ export function Iphone({
   videoSrc,
   className,
   style,
+  children,
   ...props
 }: IphoneProps) {
+  // Modificado (MenuQR): acepta `children` (HTML) como contenido de la pantalla.
   const hasVideo = !!videoSrc
-  const hasMedia = hasVideo || !!src
+  const hasMedia = hasVideo || !!src || !!children
 
   return (
     <div
@@ -60,6 +63,21 @@ export function Iphone({
             playsInline
             preload="metadata"
           />
+        </div>
+      )}
+
+      {children && (
+        <div
+          className="absolute z-0 overflow-hidden"
+          style={{
+            left: `${LEFT_PCT}%`,
+            top: `${TOP_PCT}%`,
+            width: `${WIDTH_PCT}%`,
+            height: `${HEIGHT_PCT}%`,
+            borderRadius: `${RADIUS_H}% / ${RADIUS_V}%`,
+          }}
+        >
+          {children}
         </div>
       )}
 

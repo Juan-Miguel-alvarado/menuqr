@@ -1,7 +1,7 @@
--- Datos semilla: restaurante demo "Sabor Costeño" (4 categorías, 15 platos)
+-- Datos semilla: restaurante demo "Fogón de la Abuela" (4 categorías, 15 platos)
 -- y un segundo restaurante de prueba para los tests de RLS.
 -- Cuentas:
---   demo@menuqr.app   / SaborCosteno2026   (Sabor Costeño)
+--   demo@menuqr.app   / SaborCosteno2026   (Fogón de la Abuela)
 --   prueba@menuqr.app / PruebaRLS2026      (La Otra Mesa, solo para tests)
 
 do $$
@@ -38,7 +38,7 @@ begin
   delete from public.restaurants where id in (v_rest, v_rest2);
 
   insert into public.restaurants (id, owner_id, slug, name, primary_color, schedule, whatsapp, tables_count)
-  values (v_rest, v_demo, 'sabor-costeno', 'Sabor Costeño', '#B4361C',
+  values (v_rest, v_demo, 'fogon-de-la-abuela', 'Fogón de la Abuela', '#B4361C',
           'Lunes a domingo, 11:00 a. m. a 9:00 p. m.', '573001234567', 12),
          (v_rest2, v_test, 'la-otra-mesa', 'La Otra Mesa', '#1D4ED8', 'Todos los días', '', 5);
 

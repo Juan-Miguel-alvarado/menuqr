@@ -13,7 +13,7 @@ Menú digital con código QR para restaurantes pequeños en Colombia.
 
 | Qué | Dónde |
 | --- | --- |
-| Menú de ejemplo (mesa 5) | `https://menuqr-colombia.vercel.app/r/sabor-costeno?mesa=5` |
+| Menú de ejemplo (mesa 5) | `https://menuqr-colombia.vercel.app/r/fogon-de-la-abuela?mesa=5` |
 | Panel del restaurante | `https://menuqr-colombia.vercel.app/entrar` |
 | Usuario demo | `demo@menuqr.app` |
 | Contraseña demo | `SaborCosteno2026` |
@@ -58,7 +58,7 @@ npm run dev                  # http://localhost:3000
 ### Base de datos
 
 1. Ejecuta en orden los archivos de `supabase/migrations/` (en el SQL Editor de Supabase o con `supabase db push`).
-2. Ejecuta `supabase/seed.sql` para crear el restaurante demo "Sabor Costeño" (4 categorías, 15 platos), sus usuarios y un segundo restaurante para los tests.
+2. Ejecuta `supabase/seed.sql` para crear el restaurante demo "Fogón de la Abuela" (4 categorías, 15 platos), sus usuarios y un segundo restaurante para los tests.
 3. En Supabase → Authentication → Sign In / Providers → Email, apaga **Confirm email** si quieres que los restaurantes nuevos entren sin confirmar el correo (recomendado para el flujo de 10 minutos).
 
 ### Variables de entorno
