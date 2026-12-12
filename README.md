@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/logo-mark.svg" width="96" alt="Logo de MenuQR"></p>
+
 # MenuQR
 
 Menú digital con código QR para restaurantes pequeños en Colombia.
@@ -18,7 +20,11 @@ Menú digital con código QR para restaurantes pequeños en Colombia.
 
 Abre el menú en el celular, envía un pedido y míralo llegar en el panel desde el PC.
 
-## Capturas (celular, 360 px)
+## Capturas
+
+![Página de inicio](docs/inicio.png)
+
+### En el celular (360 px)
 
 | Menú | Pedido | Panel: pedidos | Panel: menú |
 | --- | --- | --- | --- |
@@ -34,6 +40,7 @@ Hoja de QR para imprimir (4 por hoja):
 - Supabase: Auth, Postgres con RLS en todas las tablas, Storage (fotos) y Realtime (pedidos)
 - `qrcode` + `jspdf` en el navegador para los QR y el PDF
 - `@dnd-kit` para ordenar arrastrando (también con teclado)
+- [Magic UI](https://magicui.design) (con `motion`) para las animaciones: BlurFade, Marquee, AnimatedList, BorderBeam, NumberTicker, AnimatedGridPattern, DotPattern, Iphone y el botón con brillo. Todas respetan “reducir movimiento”.
 - Deploy en Vercel (ver [DECISIONES.md](DECISIONES.md))
 
 ## Correrlo en tu PC
