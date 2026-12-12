@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { AnimatedListItem } from "@/components/ui/animated-list";
 import { STATUS_LABEL, formatCOP } from "@/lib/format";
 import { clock, timeAgo } from "@/lib/time";
 import type { Order, OrderStatus } from "@/lib/types";
@@ -175,9 +176,10 @@ export function OrdersBoard({ restaurantId, slug, initialOrders }: Props) {
                   const next = NEXT[order.status];
                   const isFresh = fresh.has(order.id);
                   return (
-                    <li
-                      key={order.id}
-                      className={`card p-5 ${isFresh ? "border-brand ring-4 ring-brand/30" : ""} ${order.status === "entregado" ? "opacity-80" : ""}`}
+                    <li key={order.id}>
+                      <MaybeAnimate on={isFresh}>
+                      <div
+                      className={`card p-5 shadow-[0_10px_30px_-18px_rgba(22,18,14,0.35)] ${isFresh ? "border-brand ring-4 ring-brand/30" : ""} ${order.status === "entregado" ? "bg-paper" : ""}`}
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                         <p className="text-2xl font-bold whitespace-nowrap">Mesa {order.table_number}</p>
@@ -210,6 +212,8 @@ export function OrdersBoard({ restaurantId, slug, initialOrders }: Props) {
                           {next.label}
                         </button>
                       ) : null}
+                      </div>
+                      </MaybeAnimate>
                     </li>
                   );
                 })}
@@ -220,4 +224,9 @@ export function OrdersBoard({ restaurantId, slug, initialOrders }: Props) {
       </div>
     </div>
   );
+}
+
+/** Solo los pedidos que acaban de llegar entran con animación. */
+function MaybeAnimate({ on, children }: { on: boolean; children: React.ReactNode }) {
+  return on ? <AnimatedListItem>{children}</AnimatedListItem> : <>{children}</>;
 }

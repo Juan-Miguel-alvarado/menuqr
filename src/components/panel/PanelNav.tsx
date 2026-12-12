@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { LogoMark } from "@/components/brand/Logo";
 
 const LINKS = [
   { href: "/panel/pedidos", label: "Pedidos" },
@@ -22,9 +23,12 @@ export function PanelNav({ name, slug }: { name: string; slug: string }) {
   }
 
   return (
-    <header className="border-b border-line bg-surface">
+    <header className="border-b border-line bg-surface/90 backdrop-blur">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 pt-5">
-        <p className="text-xl font-bold">{name}</p>
+        <Link href="/panel/pedidos" className="flex items-center gap-3">
+          <LogoMark className="size-10" title="MenuQR" />
+          <span className="text-xl font-extrabold tracking-tight">{name}</span>
+        </Link>
         <div className="flex gap-2">
           <a href={`/r/${slug}`} target="_blank" rel="noopener noreferrer" className="btn-outline min-h-12 px-4">
             Ver mi menú
